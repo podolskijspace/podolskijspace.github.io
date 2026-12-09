@@ -1,9 +1,10 @@
+import { api } from "~/libs/api/Api";
+
 export const fetchFavorites = async (page: number, signal: AbortSignal) => {
-  const response = await fetch(
+  const response = await api.request(
     `${import.meta.env.VITE_API_URL}favorites?page=${page}`,
     {
       signal,
-      credentials: "include",
     },
   );
   if (!response.ok) throw new Error(`Request failed: ${response.status}`);

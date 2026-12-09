@@ -38,7 +38,8 @@ export const toggleFavorite = async (
         ? `«${movie.show.name}» удалён из избранного.`
         : `«${movie.show.name}» добавлен в избранное.`,
     });
-  } catch {
+  } catch (error) {
+    if (error?.status === 401) return;
     rollback?.();
     addNotification({
       view: "error",

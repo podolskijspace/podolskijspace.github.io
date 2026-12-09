@@ -1,3 +1,5 @@
+import { api } from "~/libs/api/Api";
+
 type Params = {
   search: string;
   page: number;
@@ -5,11 +7,11 @@ type Params = {
 };
 export const fetchShows = async (params: Params, signal?: AbortSignal) => {
   const { search, genre, page } = params;
-  const response = await fetch(
+  const response = await api.request(
     `${import.meta.env.VITE_API_URL}shows?q=${search}&page=${page}&genre=${genre}`,
     {
       signal,
-      credentials: "include",
+      handleUnauthorized: false,
     },
   );
   if (!response.ok) throw new Error(`Request failed: ${response.status}`);

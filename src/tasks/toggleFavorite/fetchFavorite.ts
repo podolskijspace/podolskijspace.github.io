@@ -1,3 +1,4 @@
+import { api } from "~/libs/api/Api";
 import type { Movie } from "~/types/movie";
 
 export const fetchFavorite = async (
@@ -13,7 +14,7 @@ export const fetchFavorite = async (
         body: JSON.stringify(movie),
       };
 
-  const response = await fetch(url, { ...options, credentials: "include" });
+  const response = await api.request(url, options);
 
   if (!response.ok) throw new Error("Не удалось изменить избранное.");
 };
