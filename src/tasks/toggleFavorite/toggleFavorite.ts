@@ -1,0 +1,45 @@
+import type { QueryKey } from "@tanstack/react-query";
+import type { Movie } from "~/types/movie";
+import { useUserStore } from "~/stores/userStore";
+import { useNotificationStore } from "~/stores/notificationStore";
+import { queryClient } from "~/stores/queryStore";
+import { fetchFavorite } from "./fetchFavorite";
+import { optimisticUpdate } from "./optimisticUpdate";
+
+const { addNotification } = useNotificationStore.getState();
+const pendingMovies = new Set<number>();
+
+export const toggleFavorite = async (
+  movie: Movie,
+  isChecked: boolean,
+  queryKey: QueryKey,
+): Promise<void> => {
+  if (!useUserStore.getState().user) return;
+  if (pendingMovies.has(movie.show.id)) return;
+
+  pendingMovies.add(movie.show.id);
+  let rollback: (() => void) | undefined;
+  try {
+    rollback = await optimisticUpdate(queryKey, isChecked, movie.show.id);
+    await fetchFavorite(movie, isChecked);
+    await Promise.all(
+      ["shows", "favorites"].map((key) =>
+        queryClient.invalidateQueries({ queryKey: [key], refetchType: "none" }),
+      ),
+    );
+    addNotification({
+      view: "success",
+      message: isChecked
+        ? `«${movie.show.name}» удалён из избранного.`
+        : `«${movie.show.name}» добавлен в избранное.`,
+    });
+  } catch {
+    rollback?.();
+    addNotification({
+      view: "error",
+      message: "Не удалось изменить избранное. Попробуйте ещё раз.",
+    });
+  } finally {
+    pendingMovies.delete(movie.show.id);
+  }
+};

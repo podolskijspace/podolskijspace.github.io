@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { useFavorites } from "./useFavorites";
+import { toggleFavorite } from "~/tasks";
+import type { Movie } from "~/types/movie.ts";
 import { useFavoriteMovies } from "./useFavoriteMovies";
 
 export const usePresenter = () => {
@@ -12,7 +13,9 @@ export const usePresenter = () => {
     refetch,
     queryKey,
   } = useFavoriteMovies(page);
-  const { onToggleFavorite } = useFavorites(queryKey);
+
+  const onToggleFavorite = (movie: Movie, isChecked: boolean) =>
+    toggleFavorite(movie, isChecked, queryKey);
 
   const onShowMore = () => {
     if (!hasMore || isFetching) return;
