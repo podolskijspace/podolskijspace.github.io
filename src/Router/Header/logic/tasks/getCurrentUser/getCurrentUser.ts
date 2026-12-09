@@ -1,9 +1,6 @@
 import { useUserStore } from "~/stores/userStore";
-import { useNotificationStore } from "~/stores/notificationStore";
 import type { User } from "~/types/user";
 import { fetchCurrentUser } from "./fetchCurrentUser";
-
-const { addNotification } = useNotificationStore.getState();
 
 export const getCurrentUser = async (
   signal: AbortSignal,
@@ -15,11 +12,6 @@ export const getCurrentUser = async (
     }
     return user;
   } catch {
-    addNotification({
-      view: "error",
-      message:
-        "Не удалось получить данные об авторизации. Попробуйте войти снова.",
-    });
     return null;
   }
 };
