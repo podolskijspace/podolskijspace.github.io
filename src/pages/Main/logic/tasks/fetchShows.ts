@@ -9,6 +9,7 @@ export const fetchShows = async (params: Params, signal?: AbortSignal) => {
     `${import.meta.env.VITE_API_URL}shows?q=${search}&page=${page}&genre=${genre}`,
     {
       signal,
+      credentials: "include",
     },
   );
   if (!response.ok) throw new Error(`Request failed: ${response.status}`);

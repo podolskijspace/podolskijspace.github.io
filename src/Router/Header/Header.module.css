@@ -1,57 +1,78 @@
 .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 28px 0;
-    border-bottom: 1px solid #203c3014;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 0;
+  border-bottom: 1px solid #203c3014;
 }
 .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    color: #203c30;
-    font-size: 28px;
-    font-weight: 650;
-    letter-spacing: -0.06em;
-    text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #203c30;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  text-decoration: none;
 }
 .brandDot {
-    color: #6e8b72;
+  color: #6e8b72;
 }
-.tagline {
-    color: #65756b;
-    font-size: 12px;
+.authButton {
+  min-width: 0;
+  margin-left: auto;
+  padding: 10px 20px;
+}
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+  margin-left: auto;
+}
+.email {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #203c30;
+  font-size: 14px;
 }
 .left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .nav {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .link {
-    color: #203c30;
-    text-underline-offset: 4px;
+  color: #203c30;
+  text-underline-offset: 4px;
 }
 @media (max-width: 540px) {
-    .header {
-        padding: 20px 0;
-    }
+  .header {
+    padding: 20px 0;
+  }
 }
 @media (max-width: 360px) {
-    .header {
-        gap: 12px;
-    }
+  .header {
+    gap: 12px;
+  }
 }
 @media (max-width: 540px) {
-    .header { flex-wrap: wrap; }
-    .tagline { flex-basis: 100%; }
+  .header {
+    flex-wrap: wrap;
+  }
+  .email {
+    max-width: 180px;
+  }
 }

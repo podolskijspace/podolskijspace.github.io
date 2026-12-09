@@ -15,7 +15,7 @@ export const toggleFavorite = async (
         body: JSON.stringify(movie),
       };
 
-  const response = await fetch(url, options);
+  const response = await fetch(url, { ...options, credentials: "include" });
 
   if (!response.ok) {
     addNotification({

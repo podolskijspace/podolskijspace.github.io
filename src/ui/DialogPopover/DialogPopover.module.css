@@ -1,0 +1,60 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #15291f66;
+}
+
+.popup {
+  box-sizing: border-box;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 21;
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  padding: 32px;
+  border: 1px solid #d7e0d9;
+  border-radius: 24px;
+  background: #fbfcf8;
+  color: #203c30;
+  box-shadow: 0 24px 80px #15291f33;
+}
+
+.title {
+  margin: 0 32px 12px 0;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+
+.description {
+  margin: 0 0 24px;
+  color: #65756b;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #65756b;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.close:focus-visible {
+  outline: 2px solid #527b62;
+}
+
+.close:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
