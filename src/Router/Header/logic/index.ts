@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type MouseEvent } from "react";
 import { useAuthPopoverStore } from "~/stores/authPopoverStore";
 import { useUserStore } from "~/stores/userStore";
 import { getCurrentUser, logout } from "./tasks";
@@ -13,5 +13,12 @@ export const usePresenter = () => {
     return () => controller.abort();
   }, []);
 
-  return { handleLogin, handleLogout: logout, user };
+  const handleFavoritesClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (user) return;
+    event.preventDefault();
+    // TODO: Продолжать переход после входа; при закрытии окна отменять.
+    handleLogin();
+  };
+
+  return { handleLogin, handleLogout: logout, handleFavoritesClick, user };
 };

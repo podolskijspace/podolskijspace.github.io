@@ -4,7 +4,8 @@ import { usePresenter } from "./logic";
 import styles from "./Header.module.css";
 
 export function Header() {
-  const { handleLogin, handleLogout, user } = usePresenter();
+  const { handleLogin, handleLogout, handleFavoritesClick, user } =
+    usePresenter();
   return (
     <header className={styles.header}>
       <div className={styles.left}>
@@ -15,7 +16,11 @@ export function Header() {
           <Link className={styles.link} to="/">
             Главная
           </Link>
-          <Link className={styles.link} to="/favorites">
+          <Link
+            className={styles.link}
+            to="/favorites"
+            onClick={handleFavoritesClick}
+          >
             Избранное
           </Link>
         </nav>
