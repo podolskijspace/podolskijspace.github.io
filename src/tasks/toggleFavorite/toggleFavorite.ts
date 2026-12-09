@@ -1,6 +1,7 @@
 import type { QueryKey } from "@tanstack/react-query";
 import type { Movie } from "~/types/movie";
 import { useUserStore } from "~/stores/userStore";
+import { useAuthPopoverStore } from "~/stores/authPopoverStore";
 import { useNotificationStore } from "~/stores/notificationStore";
 import { queryClient } from "~/stores/queryStore";
 import { fetchFavorite } from "./fetchFavorite";
@@ -14,7 +15,11 @@ export const toggleFavorite = async (
   isChecked: boolean,
   queryKey: QueryKey,
 ): Promise<void> => {
-  if (!useUserStore.getState().user) return;
+  if (!useUserStore.getState().user) {
+    // TODO: Запоминать действие и повторять после входа; при закрытии окна отменять.
+    useAuthPopoverStore.getState().open();
+    return;
+  }
   if (pendingMovies.has(movie.show.id)) return;
 
   pendingMovies.add(movie.show.id);
