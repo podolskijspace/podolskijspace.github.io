@@ -1,17 +1,11 @@
-import { useEffect, type MouseEvent } from "react";
+import type { MouseEvent } from "react";
 import { useAuthPopoverStore } from "~/stores/authPopoverStore";
 import { useUserStore } from "~/stores/userStore";
-import { getCurrentUser, logout } from "./tasks";
+import { logout } from "./tasks";
 
 export const usePresenter = () => {
   const user = useUserStore((state) => state.user);
   const handleLogin = useAuthPopoverStore((state) => state.open);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    getCurrentUser(controller.signal);
-    return () => controller.abort();
-  }, []);
 
   const handleFavoritesClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (user) return;
