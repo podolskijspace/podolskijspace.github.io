@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getCurrentUser } from "./tasks";
+import { getCurrentUser } from "./tasks/getCurrentUser/getCurrentUser";
 
 export const usePresenter = () => {
   const [loading, setLoading] = useState(true);

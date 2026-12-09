@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { Movie } from "~/types/movie";
-import { fetchShows } from "./tasks";
+import { fetchShows } from "./tasks/fetchShows";
 
 export const useShows = (rawParams: {
   search: string;

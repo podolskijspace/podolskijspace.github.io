@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { toggleFavorite } from "~/tasks";
+import { toggleFavorite } from "~/tasks/toggleFavorite/toggleFavorite";
 import type { Movie } from "~/types/movie";
 import { useFavoriteMovies } from "./useFavoriteMovies";
 

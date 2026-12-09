@@ -3,8 +3,8 @@ import { flushSync } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { useAuthPopoverStore } from "~/stores/authPopoverStore";
 import { useUserStore } from "~/stores/userStore";
-import { resetSessionQueries } from "~/tasks";
-import { logout } from "./tasks";
+import { resetSessionQueries } from "~/tasks/resetSessionQueries";
+import { logout } from "./tasks/logout/logout";
 
 export const usePresenter = () => {
   const navigate = useNavigate();

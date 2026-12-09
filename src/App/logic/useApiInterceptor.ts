@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { api } from "~/libs/api/Api";
 import { useUserStore } from "~/stores/userStore";
 import { useNotificationStore } from "~/stores/notificationStore";
-import { resetSessionQueries } from "~/tasks";
+import { resetSessionQueries } from "~/tasks/resetSessionQueries";
 
 export const useApiInterceptor = () => {
   const navigate = useNavigate();
