@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toggleFavorite } from "~/tasks";
-import type { Movie } from "~/types/movie.ts";
+import type { Movie } from "~/types/movie";
 import { useFavoriteMovies } from "./useFavoriteMovies";
 
 export const usePresenter = () => {
