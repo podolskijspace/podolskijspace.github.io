@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { flushSync } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { api } from "~/libs/api/Api";
 import { useUserStore } from "~/stores/userStore";
@@ -21,12 +22,15 @@ export const useApiInterceptor = () => {
         // Например, для /auth/me отсутствие сессии нормально: обработка отключена.
         if (response.status !== 401 || !options.handleUnauthorized) return;
 
+        // Перенаправляем и при повторном входе гостя на защищённую страницу.
+        // Завершаем переход до сброса кэша, чтобы избранное уже размонтировалось.
+        flushSync(() => navigate("/", { replace: true }));
+
         if (!handled.current) {
           // Устанавливаем флаг до await, чтобы параллельный ответ не начал обработку снова.
           handled.current = true;
           const { user, setUser } = useUserStore.getState();
           setUser(null);
-          navigate("/", { replace: true });
           await resetSessionQueries();
           useNotificationStore.getState().addNotification({
             view: "error",

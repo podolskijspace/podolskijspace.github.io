@@ -1,11 +1,22 @@
 import type { MouseEvent } from "react";
+import { flushSync } from "react-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuthPopoverStore } from "~/stores/authPopoverStore";
 import { useUserStore } from "~/stores/userStore";
+import { resetSessionQueries } from "~/tasks";
 import { logout } from "./tasks";
 
 export const usePresenter = () => {
+  const navigate = useNavigate();
   const user = useUserStore((state) => state.user);
   const handleLogin = useAuthPopoverStore((state) => state.open);
+
+  const handleLogout = async () => {
+    if (!(await logout())) return;
+    // Завершаем переход до сброса кэша, чтобы не перезапрашивать избранное гостем.
+    flushSync(() => navigate("/", { replace: true }));
+    await resetSessionQueries();
+  };
 
   const handleFavoritesClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (user) return;
@@ -14,5 +25,5 @@ export const usePresenter = () => {
     handleLogin();
   };
 
-  return { handleLogin, handleLogout: logout, handleFavoritesClick, user };
+  return { handleLogin, handleLogout, handleFavoritesClick, user };
 };
