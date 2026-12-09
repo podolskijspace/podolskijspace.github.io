@@ -1,5 +1,6 @@
+import type { Movie } from "~/types/movie";
+import { toggleFavorite } from "~/tasks/toggleFavorite/toggleFavorite";
 import { useShows } from "./useShows";
-import { useFavorites } from "./useFavorites";
 import { useShowFilters } from "./useShowFilters";
 
 export const usePresenter = () => {
@@ -22,7 +23,8 @@ export const usePresenter = () => {
     queryKey,
   } = useShows({ search: debouncedSearch, page, genre });
 
-  const { onToggleFavorite } = useFavorites(queryKey);
+  const onToggleFavorite = (movie: Movie, isChecked: boolean) =>
+    toggleFavorite(movie, isChecked, queryKey);
   const handleRetry = () => {
     refetch();
   };
