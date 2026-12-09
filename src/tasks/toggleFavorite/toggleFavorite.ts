@@ -4,7 +4,7 @@ import { useUserStore } from "~/stores/userStore";
 import { useAuthPopoverStore } from "~/stores/authPopoverStore";
 import { useNotificationStore } from "~/stores/notificationStore";
 import { queryClient } from "~/stores/queryStore";
-import { fetchFavorite } from "./fetchFavorite";
+import { toggleFetchFavorite } from "./toggleFetchFavorite";
 import { optimisticUpdate } from "./optimisticUpdate";
 
 const { addNotification } = useNotificationStore.getState();
@@ -26,7 +26,7 @@ export const toggleFavorite = async (
   let rollback: (() => void) | undefined;
   try {
     rollback = await optimisticUpdate(queryKey, isChecked, movie.show.id);
-    await fetchFavorite(movie, isChecked);
+    await toggleFetchFavorite(movie, isChecked);
     await Promise.all(
       ["shows", "favorites"].map((key) =>
         queryClient.invalidateQueries({ queryKey: [key], refetchType: "none" }),

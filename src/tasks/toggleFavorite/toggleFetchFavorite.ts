@@ -1,7 +1,7 @@
 import { api } from "~/libs/api/Api";
 import type { Movie } from "~/types/movie";
 
-export const fetchFavorite = async (
+export const toggleFetchFavorite = async (
   movie: Movie,
   isChecked: boolean,
 ): Promise<void> => {

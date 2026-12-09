@@ -1,5 +1,5 @@
-import { api } from "~/libs/api/Api";
-import type { User } from "~/types/user";
+import { api } from "~/libs/api/Api.ts";
+import type { User } from "~/types/user.ts";
 
 export const fetchLogin = async (email: string): Promise<User> => {
   const response = await api.request(
