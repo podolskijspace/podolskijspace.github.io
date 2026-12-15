@@ -6,7 +6,7 @@ interface MoviesData {
   data: Movie[];
 }
 
-export const optimisticUpdate = async (
+export const applyOptimisticUpdate = async (
   queryKey: QueryKey,
   isChecked: boolean,
   id: number,
