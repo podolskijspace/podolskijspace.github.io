@@ -1,5 +1,6 @@
 import type { Movie } from "~/types/movie";
 import styles from "./MovieItem.module.css";
+import { usePresenter } from "./logic";
 
 interface Props {
   onToggleFavorite: (movie: Movie, isChecked: boolean) => void;
@@ -7,6 +8,7 @@ interface Props {
 }
 export function MovieItem({ movie, onToggleFavorite }: Props) {
   const { show } = movie;
+  const { genres, premiered } = usePresenter({ show });
   return (
     <article className={styles.movie} key={show.id}>
       <a
@@ -40,14 +42,8 @@ export function MovieItem({ movie, onToggleFavorite }: Props) {
         </div>
         <div className={styles.movieBody}>
           <h3>{show.name}</h3>
-          <p>
-            {[show.premiered?.slice(0, 4), show.language]
-              .filter(Boolean)
-              .join(" · ") || "Details coming soon"}
-          </p>
-          <span className={styles.genres}>
-            {show.genres.slice(0, 2).join(" / ") || "Genre unavailable"}
-          </span>
+          <p>{premiered}</p>
+          <span className={styles.genres}>{genres}</span>
           <span className={styles.details}>More on TVmaze ↗</span>
         </div>
       </a>
