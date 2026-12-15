@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Dialog } from "@base-ui/react/dialog";
+import { usePresenter } from "./logic";
 import styles from "./DialogPopover.module.css";
 
 type DialogPopoverProps = {
@@ -21,13 +22,10 @@ export function DialogPopover({
   closeDisabled = false,
   closeLabel = "Закрыть окно",
 }: DialogPopoverProps) {
+  const { handleOpenChange } = usePresenter({ onClose, closeDisabled });
+
   return (
-    <Dialog.Root
-      open={open}
-      onOpenChange={(nextOpen) => {
-        if (!nextOpen && !closeDisabled) onClose();
-      }}
-    >
+    <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.backdrop} />
         <Dialog.Popup className={styles.popup}>

@@ -8,7 +8,10 @@ interface Props {
 }
 export function MovieItem({ movie, onToggleFavorite }: Props) {
   const { show } = movie;
-  const { genres, premiered } = usePresenter({ show });
+  const { genres, premiered, onImageError, onFavoriteClick } = usePresenter({
+    movie,
+    onToggleFavorite,
+  });
   return (
     <article className={styles.movie} key={show.id}>
       <a
@@ -26,9 +29,7 @@ export function MovieItem({ movie, onToggleFavorite }: Props) {
               src={show.image.medium}
               alt=""
               loading="lazy"
-              onError={(event) => {
-                event.currentTarget.style.display = "none";
-              }}
+              onError={onImageError}
             />
           )}
           {show.rating?.average != null && (
@@ -52,7 +53,7 @@ export function MovieItem({ movie, onToggleFavorite }: Props) {
         className={styles.favoriteButton}
         aria-label={`Favorite: ${show.name}`}
         aria-pressed={Boolean(show.isFavorite)}
-        onClick={() => onToggleFavorite(movie, Boolean(show.isFavorite))}
+        onClick={onFavoriteClick}
         title={show.isFavorite ? "Remove from favorites" : "Add to favorites"}
       >
         <svg

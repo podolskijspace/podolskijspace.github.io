@@ -1,5 +1,6 @@
 import type { Dispatch } from "react";
 import { Input } from "~/ui/Input/Input";
+import { usePresenter } from "./logic";
 import styles from "./Search.module.css";
 
 interface Props {
@@ -7,6 +8,7 @@ interface Props {
   onSearch: Dispatch<string>;
 }
 export function Search({ search, onSearch }: Props) {
+  const { handleSearch } = usePresenter({ onSearch });
   return (
     <section className={styles.card} aria-labelledby="search-title">
       <h1 className={styles.title} id="search-title">
@@ -21,7 +23,7 @@ export function Search({ search, onSearch }: Props) {
         name="search"
         placeholder="For example, Interstellar"
         value={search}
-        onChange={(e) => onSearch(e.target.value)}
+        onChange={handleSearch}
       />
     </section>
   );
