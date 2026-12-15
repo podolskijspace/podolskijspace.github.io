@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { Notification } from "~/types/notification";
+import type { Notification } from "~/types/notification.ts";
 import styles from "./Toast.module.css";
 
 const icons = { error: "!", success: "✓", info: "i" };

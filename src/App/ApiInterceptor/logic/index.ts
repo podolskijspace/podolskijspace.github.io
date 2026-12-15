@@ -1,12 +1,14 @@
-import { useEffect, useRef } from "react";
-import { flushSync } from "react-dom";
 import { useNavigate } from "react-router-dom";
-import { api } from "~/libs/api/Api";
+import { useEffect, useRef } from "react";
 import { useUserStore } from "~/stores/userStore";
-import { useNotificationStore } from "~/stores/notificationStore";
+import { api } from "~/libs/api/Api";
+import { flushSync } from "react-dom";
 import { resetSessionQueries } from "~/tasks/resetSessionQueries";
+import { useNotificationStore } from "~/stores/notificationStore";
 
-export const useApiInterceptor = () => {
+const { addNotification } = useNotificationStore.getState();
+
+export const usePresenter = () => {
   const navigate = useNavigate();
   // Несколько запросов могут вернуть 401: очищаем сессию и уведомляем только один раз.
   const handled = useRef(false);
@@ -32,7 +34,7 @@ export const useApiInterceptor = () => {
           const { user, setUser } = useUserStore.getState();
           setUser(null);
           await resetSessionQueries();
-          useNotificationStore.getState().addNotification({
+          addNotification({
             view: "error",
             message: user
               ? "Сессия истекла. Войдите снова."
