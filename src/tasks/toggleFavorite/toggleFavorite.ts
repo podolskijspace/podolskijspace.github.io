@@ -8,6 +8,7 @@ import { toggleFetchFavorite } from "./toggleFetchFavorite";
 import { optimisticUpdate } from "./optimisticUpdate";
 
 const { addNotification } = useNotificationStore.getState();
+const { open } = useAuthPopoverStore.getState();
 const pendingMovies = new Set<number>();
 
 export const toggleFavorite = async (
@@ -17,7 +18,7 @@ export const toggleFavorite = async (
 ): Promise<void> => {
   if (!useUserStore.getState().user) {
     // TODO: Запоминать действие и повторять после входа; при закрытии окна отменять.
-    useAuthPopoverStore.getState().open();
+    open();
     return;
   }
   if (pendingMovies.has(movie.show.id)) return;

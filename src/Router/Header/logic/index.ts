@@ -1,4 +1,3 @@
-import type { MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { useAuthPopoverStore } from "~/stores/authPopoverStore";
@@ -18,12 +17,5 @@ export const usePresenter = () => {
     await resetSessionQueries();
   };
 
-  const handleFavoritesClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (user) return;
-    event.preventDefault();
-    // TODO: Продолжать переход после входа; при закрытии окна отменять.
-    handleLogin();
-  };
-
-  return { handleLogin, handleLogout, handleFavoritesClick, user };
+  return { handleLogin, handleLogout, user };
 };
