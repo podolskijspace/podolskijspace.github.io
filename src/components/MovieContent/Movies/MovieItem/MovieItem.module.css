@@ -136,3 +136,54 @@
     background: #fff5cf;
     color: #745a16;
 }
+.movieNew {
+    border-color: #203c30;
+    border-radius: 24px;
+    background: #18251f;
+    box-shadow: 0 16px 36px -20px #14271f99;
+}
+.movieNew .movieLink:focus-visible {
+    outline-color: #fff5cf;
+    border-radius: 24px;
+}
+.movieNew .poster {
+    aspect-ratio: 2 / 3;
+    background: linear-gradient(145deg, #203c30, #111b17);
+}
+.movieNew .poster img {
+    transition: transform 350ms ease;
+}
+.movieNew .movieLink:hover .poster img {
+    transform: scale(1.045);
+}
+.movieNew .noPoster {
+    color: #d3ddcf;
+}
+.movieNew .movieBody {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 64px 18px 20px;
+    background: linear-gradient(transparent, #101916f2 32%);
+}
+.movieNew .movieBody h3 {
+    color: #fff;
+    font-size: 19px;
+}
+.movieNew .movieBody p,
+.movieNew .details {
+    color: #c1cec3;
+}
+.movieNew .genres {
+    color: #fff0b5;
+}
+.movieNew .rating {
+    border: 1px solid #ffffff3b;
+    background: #14251fe6;
+}
+@media (prefers-reduced-motion: reduce) {
+    .movieNew .poster img {
+        transition: none;
+    }
+}

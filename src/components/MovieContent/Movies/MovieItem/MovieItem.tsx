@@ -1,4 +1,5 @@
 import type { Movie } from "~/types/movie";
+import classNames from "classnames";
 import styles from "./MovieItem.module.css";
 import { usePresenter } from "./logic";
 
@@ -8,12 +9,20 @@ interface Props {
 }
 export function MovieItem({ movie, onToggleFavorite }: Props) {
   const { show } = movie;
-  const { genres, premiered, onImageError, onFavoriteClick } = usePresenter({
-    movie,
-    onToggleFavorite,
-  });
+  const {
+    genres,
+    premiered,
+    isNewCardVisualEnabled,
+    onImageError,
+    onFavoriteClick,
+  } = usePresenter({ movie, onToggleFavorite });
   return (
-    <article className={styles.movie} key={show.id}>
+    <article
+      className={classNames(styles.movie, {
+        [styles.movieNew]: isNewCardVisualEnabled,
+      })}
+      key={show.id}
+    >
       <a
         className={styles.movieLink}
         href={show.url}

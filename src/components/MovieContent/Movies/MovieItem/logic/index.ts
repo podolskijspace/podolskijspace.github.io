@@ -1,4 +1,5 @@
-import type { SyntheticEvent } from "react";
+import { type SyntheticEvent, useMemo } from "react";
+import { useFeatureFlags } from "~/libs/featureFlags";
 import type { Movie } from "~/types/movie";
 
 interface Props {
@@ -7,6 +8,14 @@ interface Props {
 }
 export const usePresenter = ({ movie, onToggleFavorite }: Props) => {
   const { show } = movie;
+  const featureFlags = useFeatureFlags();
+  const isNewCardVisualEnabled = useMemo(
+    () =>
+      featureFlags.some(
+        (flag) => flag.key === "new-movie-card-visual" && flag.enabled,
+      ),
+    [featureFlags],
+  );
   const onImageError = (event: SyntheticEvent<HTMLImageElement>) => {
     event.currentTarget.style.display = "none";
   };
@@ -17,5 +26,11 @@ export const usePresenter = ({ movie, onToggleFavorite }: Props) => {
     "Details coming soon";
   const genres = show.genres.slice(0, 2).join(" / ") || "Genre unavailable";
 
-  return { premiered, genres, onImageError, onFavoriteClick };
+  return {
+    premiered,
+    genres,
+    isNewCardVisualEnabled,
+    onImageError,
+    onFavoriteClick,
+  };
 };
