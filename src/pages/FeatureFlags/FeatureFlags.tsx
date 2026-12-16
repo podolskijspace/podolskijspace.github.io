@@ -4,7 +4,7 @@ import { usePresenter } from "./logic";
 import styles from "./FeatureFlags.module.css";
 
 export function FeatureFlags() {
-  const { isAdmin, flags, onToggleFlag } = usePresenter();
+  const { isAdmin, flags, loading, onToggleFlag } = usePresenter();
 
   if (!isAdmin) return <Navigate to="/" replace />;
 
@@ -36,7 +36,8 @@ export function FeatureFlags() {
               <Button
                 className={styles.toggle}
                 aria-pressed={flag.enabled}
-                onClick={onToggleFlag(flag.key)}
+                disabled={loading}
+                onClick={onToggleFlag(flag.key, !flag.enabled)}
               >
                 {flag.enabled ? "Disable" : "Enable"}
               </Button>
