@@ -9,10 +9,10 @@ export function App() {
   return (
     <Providers>
       <SessionInitializer>
+        <AuthPopover />
         <ApiInterceptor />
         <Notifications />
         <Router />
-        <AuthPopover />
       </SessionInitializer>
     </Providers>
   );
