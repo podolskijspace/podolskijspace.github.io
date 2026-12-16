@@ -42,6 +42,20 @@
   color: #203c30;
   font-size: 14px;
 }
+.adminLink {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #203c3026;
+  border-radius: 50%;
+  color: #203c30;
+  font-size: 19px;
+  text-decoration: none;
+}
+.adminLink:hover {
+  background: #203c300d;
+}
 .left {
   display: flex;
   align-items: center;

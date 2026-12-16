@@ -4,7 +4,7 @@ import { usePresenter } from "./logic";
 import styles from "./Header.module.css";
 
 export function Header() {
-  const { handleLogin, handleLogout, user } = usePresenter();
+  const { handleLogin, handleLogout, user, isAdmin } = usePresenter();
   return (
     <header className={styles.header}>
       <div className={styles.left}>
@@ -24,6 +24,16 @@ export function Header() {
       </div>
       {user && (
         <div className={styles.account}>
+          {isAdmin && (
+            <Link
+              className={styles.adminLink}
+              to="/admin/feature-flags"
+              aria-label="Manage feature flags"
+              title="Manage feature flags"
+            >
+              ⚙
+            </Link>
+          )}
           <span className={styles.email} title={user.email}>
             {user.email}
           </span>
